@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión</title>
+
+    <style>
+
+        /* CONFIGURACIÓN GENERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background:
+                radial-gradient(circle at top left, #243b55, transparent 45%),
+                linear-gradient(135deg, #0f172a, #111827, #172554);
+        }
+
+        /* CONTENEDOR LOGIN */
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 45px 38px;
+
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 22px;
+
+            backdrop-filter: blur(18px);
+
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+
+            color: white;
+        }
+
+        /* ICONO */
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(52, 211, 153, 0.15);
+            border-radius: 18px;
+
+            font-size: 30px;
+        }
+
+        /* TITULOS */
+
+        h1 {
+            text-align: center;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a5b4c8;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* INPUTS */
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+
+            font-size: 14px;
+            font-weight: 600;
+            color: #dbeafe;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+
+            background: rgba(15, 23, 42, 0.65);
+
+            border: 1px solid #334155;
+            border-radius: 11px;
+
+            padding: 0 14px;
+
+            transition: 0.3s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #34d399;
+
+            box-shadow:
+                0 0 0 3px rgba(52, 211, 153, 0.12);
+        }
+
+        .input-wrapper span {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 0;
+
+            background: transparent;
+            border: none;
+            outline: none;
+
+            color: white;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        /* MOSTRAR CONTRASEÑA */
+
+        .toggle-password {
+            cursor: pointer;
+            color: #94a3b8;
+            user-select: none;
+        }
+
+        .toggle-password:hover {
+            color: #34d399;
+        }
+
+        /* BOTÓN */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+
+            border: none;
+            border-radius: 11px;
+
+            background: linear-gradient(
+                135deg,
+                #34d399,
+                #10b981
+            );
+
+            color: #052e25;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(16, 185, 129, 0.25);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* MENSAJES */
+
+        #mensaje {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .error {
+            color: #f87171;
+        }
+
+        .success {
+            color: #34d399;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 480px) {
+
+            .login-container {
+                padding: 35px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-icon">
+            🔐
+        </div>
+
+        <h1>Bienvenido</h1>
+
+        <p class="subtitle">
+            Ingresa tus credenciales para continuar
+        </p>
+
+        <!-- FORMULARIO LOGIN -->
+
+        <form id="formLogin">
+
+            <!-- USUARIO -->
+
+            <div class="input-group">
+
+                <label for="username">
+                    Usuario
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span>👤</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Ingresa tu usuario"
+                        minlength="3"
+                        maxlength="50"
+                        autocomplete="username"
+                        spellcheck="false"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- CONTRASEÑA -->
+
+            <div class="input-group">
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span>🔑</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Ingresa tu contraseña"
+                        maxlength="128"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <span
+                        class="toggle-password"
+                        id="togglePassword"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Mostrar contraseña"
+                    >
+                        👁
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- BOTÓN -->
+
+            <button type="submit" id="btnLogin">
+                Ingresar al sistema →
+            </button>
+
+        </form>
+
+        <!-- MENSAJES -->
+
+        <p id="mensaje" role="status" aria-live="polite"></p>
+
+        <div class="footer">
+            Sistema de gestión de tareas
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const formulario = document.getElementById('formLogin');
+
+        const mensaje = document.getElementById('mensaje');
+
+        const boton = document.getElementById('btnLogin');
+
+        const usernameInput = document.getElementById('username');
+
+        const passwordInput = document.getElementById('password');
+
+        const togglePassword = document.getElementById('togglePassword');
+
+
+        // MOSTRAR U OCULTAR CONTRASEÑA
+
+        function cambiarVisibilidad() {
+
+            const mostrar = passwordInput.type === 'password';
+
+            passwordInput.type = mostrar ? 'text' : 'password';
+
+            togglePassword.textContent = mostrar ? '🙈' : '👁';
+
+            togglePassword.setAttribute(
+                'aria-label',
+                mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'
+            );
+
+        }
+
+        togglePassword.addEventListener('click', cambiarVisibilidad);
+
+        togglePassword.addEventListener('keydown', function(event) {
+
+            if (event.key === 'Enter' || event.key === ' ') {
+
+                event.preventDefault();
+
+                cambiarVisibilidad();
+
+            }
+
+        });
+
+
+        // AUTENTICACIÓN
+
+        formulario.addEventListener('submit', async function(event) {
+
+            event.preventDefault();
+
+            // Obtener datos de los inputs
+
+            const username = usernameInput.value.trim();
+
+            const password = passwordInput.value;
+
+
+            // Validar usuario
+
+            if (username.length < 3 || username.length > 50) {
+
+                mensaje.textContent =
+                    'El usuario debe tener entre 3 y 50 caracteres';
+
+                mensaje.className = 'error';
+
+                usernameInput.focus();
+
+                return;
+
+            }
+
+
+            // Limpiar mensajes anteriores
+
+            mensaje.textContent = '';
+
+            mensaje.className = '';
+
+
+            // Deshabilitar botón durante la petición
+
+            boton.disabled = true;
+
+            boton.textContent = 'Verificando...';
+
+
+            try {
+
+                // Enviar solicitud a Django
+
+                const respuesta = await fetch('/api/login/', {
+
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+
+                        username: username,
+
+                        password: password
+
+                    })
+
+                });
+
+
+                // Obtener respuesta del servidor
+
+                const datos = await respuesta.json();
+
+
+                // Validar autenticación
+
+                if (respuesta.ok) {
+
+                    // Guardar token
+
+                    sessionStorage.setItem('token', datos.token);
+
+                    mensaje.textContent =
+                        'Inicio de sesión correcto';
+
+                    mensaje.className = 'success';
+
+
+                    // Redirigir a tareas
+
+                    window.location.href = '/tareas/';
+
+                } else {
+
+                    mensaje.textContent =
+                        datos.error || 'Usuario o contraseña incorrectos';
+
+                    mensaje.className = 'error';
+
+                }
+
+
+            } catch (error) {
+
+                console.error('Error de conexión:', error);
+
+                mensaje.textContent =
+                    'No se pudo conectar con el servidor';
+
+                mensaje.className = 'error';
+
+
+            } finally {
+
+                // Restaurar botón
+
+                boton.disabled = false;
+
+                boton.textContent = 'Ingresar al sistema →';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
